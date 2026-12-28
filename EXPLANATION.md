@@ -24,3 +24,8 @@
 - Added `SlotsModule` with server-side filtering and pagination (`GET /slots?page=&limit=&serviceType=&status=&clinicName=`) and `CLINIC_STAFF` role enforcement on mutations.
 - Added `AppointmentsModule` with `POST /appointments` (404 if missing, 409 if not `OPEN`, writes embedded `slotSnapshot`, sets slot `BOOKED`), `GET /appointments/mine`, and ownership checks (`403 Forbidden`) on `GET /appointments/:id` and `PATCH /appointments/:id/cancel`.
 - Added idempotent `src/seed.ts` (builds first, runs `dist/seed.js`) with synthetic `CLINIC_STAFF` and `PATIENT` accounts and 15 clinic slots.
+
+## Step 5: React UI (C7)
+- Added `src/lib/api.ts` (Bearer token injection + normalized error handling) and persisted `AuthContext`.
+- Added shared `ApiState` component (`loading`, `empty`, `error`, `ready`) and four mobile-first routes (`360px` friendly): `/login`, `/slots`, `/slots/:id`, and `/bookings`.
+- Supported server-side filtering/pagination on `/slots`, staff slot creation, booking with notes, and booking cancellation.
