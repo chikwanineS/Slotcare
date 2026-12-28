@@ -12,3 +12,10 @@
   - **Embedded:** `appointments.slotSnapshot` (`clinicName`, `serviceType`, `startsAt`) so "My Bookings" reads cleanly without extra joins.
 - Registered global `ValidationPipe` (`whitelist`, `forbidNonWhitelisted`, `transform`) and `AllExceptionsFilter` so every error returns `{ statusCode, message, path, timestamp }`.
 - Mounted Swagger at `/api/docs` and added `GET /health` returning `{ status: 'ok' }`.
+
+## Step 3: Authentication & Role-Based Authorisation (C5 & C6 foundation)
+- Added `RegisterDto` and `LoginDto` with `class-validator` and Swagger decorators.
+- Hashed passwords with `bcrypt` (`10` salt rounds); never return `passwordHash` in API responses.
+- Implemented `POST /auth/register` (`201`, `409` on duplicate email), `POST /auth/login` (`200`, `401` on invalid credentials), and `GET /auth/me` (protected by `JwtAuthGuard`).
+- Added `JwtStrategy` (`passport-jwt`), `JwtAuthGuard`, `@Roles(...)` decorator, and `RolesGuard` (returning `403` when role doesn't match).
+- Wired `AuthModule` into `AppModule`.
