@@ -19,3 +19,8 @@
 - Implemented `POST /auth/register` (`201`, `409` on duplicate email), `POST /auth/login` (`200`, `401` on invalid credentials), and `GET /auth/me` (protected by `JwtAuthGuard`).
 - Added `JwtStrategy` (`passport-jwt`), `JwtAuthGuard`, `@Roles(...)` decorator, and `RolesGuard` (returning `403` when role doesn't match).
 - Wired `AuthModule` into `AppModule`.
+
+## Step 4: Slots & Appointments API + Seed Script (C3, C6, C8, C10)
+- Added `SlotsModule` with server-side filtering and pagination (`GET /slots?page=&limit=&serviceType=&status=&clinicName=`) and `CLINIC_STAFF` role enforcement on mutations.
+- Added `AppointmentsModule` with `POST /appointments` (404 if missing, 409 if not `OPEN`, writes embedded `slotSnapshot`, sets slot `BOOKED`), `GET /appointments/mine`, and ownership checks (`403 Forbidden`) on `GET /appointments/:id` and `PATCH /appointments/:id/cancel`.
+- Added idempotent `src/seed.ts` (builds first, runs `dist/seed.js`) with synthetic `CLINIC_STAFF` and `PATIENT` accounts and 15 clinic slots.
