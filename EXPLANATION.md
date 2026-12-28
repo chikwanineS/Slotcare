@@ -29,3 +29,7 @@
 - Added `src/lib/api.ts` (Bearer token injection + normalized error handling) and persisted `AuthContext`.
 - Added shared `ApiState` component (`loading`, `empty`, `error`, `ready`) and four mobile-first routes (`360px` friendly): `/login`, `/slots`, `/slots/:id`, and `/bookings`.
 - Supported server-side filtering/pagination on `/slots`, staff slot creation, booking with notes, and booking cancellation.
+
+## Step 6: Tests (C9)
+- Added 6 Vitest unit tests in `src/appointments/appointments.service.spec.ts` covering missing/unavailable slot errors, snapshot creation, read ownership (`403`), cancellation, and cancellation ownership (`403`).
+- Added `test/appointments.e2e-spec.ts` covering auth, slot creation, paginated/filtered listing, booking, and cross-user `403` enforcement (gated on `SLOTCARE_TEST_MONGODB_URI` / `MONGODB_URI` with scoped cleanup).
