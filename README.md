@@ -1,19 +1,33 @@
-# SlotCare — Small-Clinic Appointment Booking MVP
+# SlotCare (SDG 3.8)
 
-## Problem Statement (C1)
-- **SDG Target:** SDG 3.8 (Access to essential health services)
-- **Problem:** Small-clinic patients struggle to book verified appointment slots because scheduling happens over ad-hoc calls and chats. My MVP lets them filter open slots, book an appointment, and manage their own bookings. I will know it helps when I can measure booking completion rate and cancellation/no-show trends.
-- **Note:** All data is invented/synthetic. SlotCare does not diagnose conditions or recommend treatment.
+Small-clinic appointment booking MVP built with **NestJS**, **MongoDB (Mongoose)**, **React (Vite)**, and **TypeScript**.
+
+> **Disclaimer:** SlotCare uses invented/synthetic demo data only and does **not** provide medical diagnosis or treatment.
+
+## Live Deployment
+- **Frontend (Web):** https://slotcare-1.onrender.com
+- **API (Backend):** https://slotcare-qken.onrender.com
+- **API Docs (Swagger):** https://slotcare-qken.onrender.com/api/docs
+- **Repository:** https://github.com/chikwanineS/Slotcare (`main`)
 
 ## Tech Stack
-- **Backend:** NestJS, Node.js, TypeScript, MongoDB (Mongoose), JWT, Swagger
-- **Frontend:** React, Vite, TypeScript
-- **Testing:** Jest, Supertest
+- **Backend:** NestJS, Mongoose, JWT authentication, role guards (`PATIENT`, `CLINIC_STAFF`), Swagger (`/api/docs`)
+- **Database:** MongoDB Atlas (`users`, `slots`, `appointments` with embedded `slotSnapshot`)
+- **Frontend:** React, Vite, TypeScript, mobile-first (`360px`) layout
+- **Testing:** Unit tests (`AppointmentsService`) and E2E workflow spec (`test/appointments.e2e-spec.ts`)
 
-## Quick Start (Under 15 Minutes)
-1. Copy `apps/api/.env.example` to `apps/api/.env` and `apps/web/.env.example` to `apps/web/.env`.
-2. Install deps and run `apps/api` (`npm install`, `npm run start:dev`).
-3. Install deps and run `apps/web` (`npm install`, `npm run dev`).
+## Synthetic Demo Accounts
+- **Patient:** `patient@slotcare.test` / `Pass1234!` (`PATIENT`)
+- **Clinic Staff:** `staff@slotcare.test` / `Pass1234!` (`CLINIC_STAFF`)
 
-## AI Disclosure
-AI coding assistance (Codex) was used for scaffolding and docs; every module and decision is reviewed and explainable live.
+## Local Development
+1. **API (`apps/api`):**
+   - Configure `apps/api/.env` from `apps/api/.env.example` (`MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGIN`).
+   - Run `npm run seed`, then `npm run start:dev` (port `3000`).
+2. **Web (`apps/web`):**
+   - Configure `apps/web/.env` from `apps/web/.env.example` (`VITE_API_URL=http://localhost:3000`).
+   - Run `npm run dev` (typically `http://localhost:5173`).
+
+## Deployment Notes (Render)
+- **API (`apps/api`):** Build with `npm install --include=dev && npm run build` (so Nest CLI devDependencies are available when `NODE_ENV=production`), start with `node dist/main.js`, and set `CORS_ORIGIN` to the exact frontend origin(s) without paths or trailing slashes.
+- **Web (`apps/web`):** Build with `npm install && npm run build`, publish `dist`, set `VITE_API_URL`, and configure a `/* -> /index.html` **Rewrite** rule so client routes (such as `/login`, `/slots`, `/bookings`) survive refreshes.
